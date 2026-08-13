@@ -1,1 +1,76 @@
-/* Snackbar styles */
+.snackbar {
+  position: fixed;
+  bottom: var(--space-lg);
+  right: var(--space-lg);
+  width: 320px;
+  background: var(--color-bg);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  padding: var(--space-md);
+  z-index: var(--z-snackbar);
+  animation: snackbar-in 0.25s ease-out;
+}
+
+@keyframes snackbar-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.snackbar__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+.snackbar__message {
+  font-weight: 600;
+  font-size: var(--font-size-base);
+}
+
+.snackbar__close {
+  font-size: 1.25rem;
+  line-height: 1;
+  color: var(--color-text-muted);
+}
+
+.snackbar__body {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  margin-top: var(--space-sm);
+}
+
+.snackbar__thumb {
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-muted);
+}
+
+.snackbar__title {
+  font-size: var(--font-size-sm);
+  color: var(--color-text);
+}
+
+.snackbar__price {
+  font-size: var(--font-size-sm);
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+@media (max-width: 480px) {
+  .snackbar {
+    left: var(--space-md);
+    right: var(--space-md);
+    width: auto;
+    bottom: var(--space-md);
+  }
+}

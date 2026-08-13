@@ -7,13 +7,13 @@ export const productsApi = createApi({
   reducerPath: "productsApi",
   baseQuery: fetchBaseQuery({ baseUrl: "https://dummyjson.com" }),
   endpoints: (builder) => ({
-    /**
-     * Paginated product list used on the homepage "Load More" section.
-     * All calls share ONE cache entry (serializeQueryArgs ignores `skip`)
-     * and `merge` appends each new page into the existing list, so the
-     * grid grows in place instead of being replaced or refetched from
-     * scratch on every click.
-     */
+    
+    // Paginated product list used on the homepage "Load More" section.
+    // All calls share ONE cache entry (serializeQueryArgs ignores `skip`)
+    // and `merge` appends each new page into the existing list, so the
+    // grid grows in place instead of being replaced or refetched from
+    // scratch on every click.
+    
     getProducts: builder.query<ProductsResponse, { skip: number }>({
       query: ({ skip }) => `/products?limit=${PAGE_SIZE}&skip=${skip}`,
       serializeQueryArgs: ({ endpointName }) => endpointName,

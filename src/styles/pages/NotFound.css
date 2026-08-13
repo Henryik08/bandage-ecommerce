@@ -1,1 +1,39 @@
-/* NotFound page styles */
+.not-found {
+  text-align: center;
+  padding: var(--space-2xl) var(--space-lg);
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.not-found__code {
+  font-size: 5rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  line-height: 1;
+}
+
+.not-found h1 {
+  font-size: var(--font-size-xl);
+  margin: var(--space-md) 0 var(--space-sm);
+}
+
+.not-found__message {
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-lg);
+}
+
+.not-found__link {
+  background: var(--color-primary);
+  color: #fff;
+  padding: var(--space-sm) var(--space-xl);
+  border-radius: var(--radius-sm);
+}
+
+@media (max-width: 480px) {
+  .not-found__code {
+    font-size: 3.5rem;
+  }
+}
