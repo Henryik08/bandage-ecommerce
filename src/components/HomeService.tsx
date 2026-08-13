@@ -16,7 +16,7 @@ const SERVICES = [
 const HomeService = () => {
   return (
      <section className="home__services">
-        <p className="home__eyebrow">FEATURED PRODUCTS</p>
+        <p className="home__eyebrow">Featured Products</p>
         <h2>THE BEST SERVICES</h2>
         <p className="home__subtitle">Problems trying to resolve the conflict between</p>
 
