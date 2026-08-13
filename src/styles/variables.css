@@ -1,0 +1,48 @@
+:root {
+  /* Colors */
+  --color-primary: #23A6F0;
+  --color-primary-dark: #1c8ac2;
+  --color-accent: #2eb67d;
+  --color-danger: #ef4444;
+  --color-text: #1c1c1c;
+  --color-text-muted: #606060;
+  --color-border: #E6E6E6;
+  --color-bg: #ffffff;
+  --color-bg-muted: #f7f7f7;
+  --color-bg-dark: #1c1c1c;
+  --color-topbar: #23856D;
+
+  /* Typography */
+  --font-family: "Montserrat", sans-serif;
+  --font-size-sm: 0.8125rem;
+  --font-size-base: 0.9375rem;
+  --font-size-md: 1.0625rem;
+  --font-size-lg: 1.375rem;
+  --font-size-xl: 1.75rem;
+
+  /* Spacing scale */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --space-2xl: 64px;
+
+  /* Layout */
+  /* --container-width: 1200px; */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --shadow-sm: 0 1px 4px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.12);
+
+  /* Z-index scale */
+  --z-header: 100;
+  --z-overlay: 200;
+  --z-popup: 210;
+  --z-snackbar: 300;
+}
+
+/* Reference breakpoints (used inside @media queries throughout the app):
+   Tablet:  max-width: 900px
+   Mobile:  max-width: 480px
+*/
