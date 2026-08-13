@@ -10,7 +10,7 @@ import gridImage6 from "../assets/images/grid-image6.jpg";
 import gridImage7 from "../assets/images/grid-image7.jpg";
 import gridImage8 from "../assets/images/grid-image8.jpg";
 import gridImage9 from "../assets/images/grid-image9.jpg";
-import "../styles/Components/Testimonials.css";
+import "../styles/components/Testimonials.css";
 
 const GRID_IMAGES = [
   gridImage1,
