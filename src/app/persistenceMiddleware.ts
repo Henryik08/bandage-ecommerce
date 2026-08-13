@@ -4,19 +4,17 @@ import { CART_STORAGE_KEY } from "../components/Cart/cartSlice";
 import { WISHLIST_STORAGE_KEY } from "../components/Wishlist/wishlistSlice";
 import type { CartItem, WishlistItem } from "../types/cart";
 
-/** Minimal shape this middleware actually reads, to avoid a circular
- *  type dependency on the store's own RootState. */
+// Minimal shape this middleware actually reads, to avoid a circulartype dependency on the store's own RootState.
 interface PersistedState {
   cart: { items: CartItem[] };
   wishlist: { items: WishlistItem[] };
 }
 
-/**
- * Keeps the cart and wishlist slices persisted to localStorage.
- * Only writes when a cart/wishlist action actually fired (cheap
- * prefix check, avoids writing on every unrelated dispatch such as
- * RTK Query's internal actions).
- */
+//  Keeps the cart and wishlist slices persisted to localStorage.
+//  Only writes when a cart/wishlist action actually fired (cheap
+//  prefix check, avoids writing on every unrelated dispatch such as
+//  RTK Query's internal actions).
+
 export const persistenceMiddleware: Middleware =
   (store) => (next) => (action) => {
     const result = next(action);

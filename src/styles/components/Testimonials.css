@@ -1,0 +1,70 @@
+.testimonials {
+  display: flex;
+  align-items: center;
+    justify-content: center ;
+    flex-wrap: wrap;
+  gap: var(--space-xl);
+  padding: var(--space-2xl);
+}
+
+.testimonials__quote {
+  text-align: center;
+  max-width: 420px;
+}
+
+.testimonials__quote h2 {
+  font-size: var(--font-size-lg);
+  margin-bottom: var(--space-lg);
+}
+
+.testimonials__avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--color-border);
+  margin: 0 auto var(--space-sm);
+}
+
+.testimonials__stars {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  margin-bottom: var(--space-md);
+}
+
+.testimonials__star {
+  width: 16px;
+  height: 16px;
+}
+
+.testimonials__text {
+  color: var(--color-text);
+  font-weight: 600;
+  margin-bottom: var(--space-md);
+}
+
+.testimonials__name {
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.testimonials__role {
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.testimonials__grid {
+  aspect-ratio: 1 / 1;
+
+    max-width: 420px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-sm);
+}
+
+.testimonials__grid-image {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}

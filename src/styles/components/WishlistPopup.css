@@ -1,0 +1,26 @@
+@import "../components/Popup.css";
+
+.wishlist-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.wishlist-item__thumb {
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-muted);
+}
+
+.wishlist-item__title {
+  flex: 1;
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+}
+
+.wishlist-item__remove {
+  color: var(--color-danger);
+  font-size: var(--font-size-sm);
+}
