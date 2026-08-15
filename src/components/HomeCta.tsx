@@ -7,7 +7,7 @@ const HomeCta = () => {
         className="home__cta"
         style={{ backgroundImage: `url(${ctaBackground})` }}
       >
-        <div className="container">
+        <div className="home__cta-container">
           <div className="home__cta-content">
             <p className="home__cta-eyebrow">Designing Better Experience</p>
             <h2>

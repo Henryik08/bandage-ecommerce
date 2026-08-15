@@ -7,6 +7,7 @@
   min-height: 460px;
   display: flex;
   align-items: center;
+  justify-content: center;
 }
 
 .home__cta-content {
@@ -35,6 +36,7 @@
 .home__cta-desc {
   color: var(--color-text-muted);
   margin-bottom: var(--space-md);
+  font-weight: 500;
 }
 
 .home__cta-price {
@@ -65,9 +67,10 @@
 
 @media (max-width: 480px) {
   .home__cta {
-    min-height: 100vh;
-    background-position: top right -360px;
-    padding:  0 var(--space-lg);
+    min-height: 60vh;
+     background-size: cover;
+  background-position: center;
+    padding: var(--space-lg);
   }
 
   .descPrice{

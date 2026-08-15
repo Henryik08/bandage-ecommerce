@@ -3,12 +3,14 @@ import CartPopup from "../components/Cart/CartPopup";
 import { usePopups } from "../components/Layout/usePopups";
 import Header from "../components/Header";
 import HeroSection from "../components/HeroSection";
-import Footer from "../components/Footer";
+import ProductList from "../components/Product/ProductList";
+import HomeService from "../components/HomeService";
 import FeaturedPosts from "../components/FeaturedPosts";
 import Testimonials from "../components/Testimonials";
 import HomeCta from "../components/HomeCta";
-import HomeService from "../components/HomeService";
+import Footer from "../components/Footer";
 import Snackbar from "../components/Snackbar/Snackbar";
+import ErrorBoundary from "../components/ErrorHandler/ErrorBoundary";
 
 export const Home = () => {
   const {
@@ -21,9 +23,10 @@ export const Home = () => {
   } = usePopups();
 
   return (
-    <>
+    <ErrorBoundary>
       <Header onCartClick={openCart} onWishlistClick={openWishlist} />
       <HeroSection />
+      <ProductList title="Bestseller Products" />
       <HomeService />
       <FeaturedPosts />
       <Testimonials />
@@ -32,7 +35,7 @@ export const Home = () => {
       {isCartOpen && <CartPopup onClose={closeCart} />}
       {isWishlistOpen && <WishlistPopup onClose={closeWishlist} />}
       <Snackbar />
-    </>
+    </ErrorBoundary>
   );
 };
 

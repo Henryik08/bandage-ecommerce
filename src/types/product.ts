@@ -4,10 +4,8 @@ export interface Product {
   title: string;
   price: number;
   discountPercentage: number;
-  rating: number;
   stock: number;
   brand?: string;
-  availabilityStatus: string;
   thumbnail: string;
 }
 

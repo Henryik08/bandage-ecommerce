@@ -2,6 +2,7 @@
   /* Colors */
   --color-primary: #23A6F0;
   --color-primary-dark: #1c8ac2;
+  --color-secondary: #737373;
   --color-accent: #2eb67d;
   --color-danger: #ef4444;
   --color-text: #1c1c1c;
@@ -41,8 +42,3 @@
   --z-popup: 210;
   --z-snackbar: 300;
 }
-
-/* Reference breakpoints (used inside @media queries throughout the app):
-   Tablet:  max-width: 900px
-   Mobile:  max-width: 480px
-*/

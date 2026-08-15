@@ -14,10 +14,34 @@
   background: var(--color-bg-muted);
 }
 
-.wishlist-item__title {
+.wishlist-item__info{
   flex: 1;
+}
+
+.wishlist-item__title {
   font-size: var(--font-size-sm);
   font-weight: 600;
+  margin-bottom: var(--space-xs);
+}
+
+.wishlist-item__price {
+  font-size: var(--font-size-sm);
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.wishlist-item__actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-xs);
+}
+
+.wishlist-item__move-to-cart {
+  font-size: var(--font-size-sm);
+  color: var(--color-primary);
+  font-weight: 600;
+  white-space: nowrap;
 }
 
 .wishlist-item__remove {

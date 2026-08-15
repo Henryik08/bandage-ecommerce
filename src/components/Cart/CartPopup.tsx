@@ -39,15 +39,25 @@ function CartPopup({ onClose }: CartPopupProps) {
                     <p className="cart-item__price">
                       {formatPrice(getDiscountedPrice(item.price, item.discountPercentage))}
                     </p>
+
+                    {/* edge case - guarding against invalid/ambiguous quantity actions */}
                     <div className="cart-item__qty">
-                      <button onClick={() => dispatch(decrementQuantity(item.id))}>
+                      <button
+                        onClick={() => dispatch(decrementQuantity(item.id))}
+                        disabled={item.quantity <= 1}
+                        aria-label={`Decrease quantity of ${item.title}`}
+                      >
                         −
                       </button>
                       <span>{item.quantity}</span>
-                      <button onClick={() => dispatch(incrementQuantity(item.id))}>
+                      <button
+                        onClick={() => dispatch(incrementQuantity(item.id))}
+                        aria-label={`Increase quantity of ${item.title}`}
+                      >
                         +
                       </button>
                     </div>
+                    
                   </div>
                   <button
                     className="cart-item__remove"
