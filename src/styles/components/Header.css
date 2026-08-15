@@ -230,6 +230,6 @@
   }
 
   .header__actions {
-  gap: var(--space-sm);
+  gap: var(--space-md);
 }
 }
