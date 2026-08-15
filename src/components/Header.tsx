@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { useAppSelector } from "../app/hooks";
 import phoneIcon from "../assets/icons/header-phone-icon.svg";
@@ -13,6 +13,7 @@ import searchIcon from "../assets/icons/nav-search-icon.svg";
 import cartIcon from "../assets/icons/cart-icon.svg";
 import heartIcon from "../assets/icons/heart-icon.svg";
 import hamburgerIcon from "../assets/icons/hamburger-icon.svg";
+import closeIcon from "../assets/icons/close-icon.svg";
 import "../styles/components/Header.css";
 
 interface HeaderProps {
@@ -41,14 +42,28 @@ const SOCIAL_ICONS = [
 
 function Header({ onCartClick, onWishlistClick }: HeaderProps) {
   const [isMenuOpen, setMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+
   const cartCount = useAppSelector((state) =>
-    state.cart.items.reduce((sum, item) => sum + item.quantity, 0)
+    state.cart.items.reduce((sum, item) => sum + item.quantity, 0),
   );
   const wishlistCount = useAppSelector((state) => state.wishlist.items.length);
 
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 10);
+    };
+
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
   return (
     <header className="header">
-      <div className="header__topbar">
+      <div
+        className={`header__topbar ${isScrolled ? "header__topbar--hidden" : ""}`}
+      >
         <div className="container header__topbar-inner">
           <div className="header__topbar-left">
             <span className="header__topbar-item">
@@ -102,9 +117,15 @@ function Header({ onCartClick, onWishlistClick }: HeaderProps) {
             <img src={searchIcon} alt="" />
           </button>
 
-          <button className="header__icon-btn" aria-label="Open cart" onClick={onCartClick}>
+          <button
+            className="header__icon-btn"
+            aria-label="Open cart"
+            onClick={onCartClick}
+          >
             <img src={cartIcon} alt="" />
-            {cartCount > 0 && <span className="header__count">{cartCount}</span>}
+            {cartCount > 0 && (
+              <span className="header__count">{cartCount}</span>
+            )}
           </button>
 
           <button
@@ -120,10 +141,10 @@ function Header({ onCartClick, onWishlistClick }: HeaderProps) {
 
           <button
             className="header__menu-toggle"
-            aria-label="Toggle menu"
+            aria-label={isMenuOpen ? "Close menu" : "Open menu"}
             onClick={() => setMenuOpen((open) => !open)}
           >
-            <img src={hamburgerIcon} alt="" />
+            <img src={isMenuOpen ? closeIcon : hamburgerIcon} alt="" />
           </button>
         </div>
       </div>
